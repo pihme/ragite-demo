@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.6...ragite-demo/v1.0.7) (2026-12-02)
+
+
+### Fixed
+
+* **deps:** bump the nix group across 3 directories with 1 update ([#79](https://github.com/pihme/ragite-demo/issues/79)) ([ab2af45](https://github.com/pihme/ragite-demo/commit/ab2af4549b35bcdec5436cc499b81b55dad00906))
+
 ## [1.0.6](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.5...ragite-demo/v1.0.6) (2026-11-25)
 
 
