@@ -31,7 +31,7 @@ jobs:
         with:
           # Sonar needs the full history for blame and new-code detection.
           fetch-depth: 0
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: bash .github/scripts/load-nix-env.sh ./nix/browsers
       - name: Cache downloads (libragite.so, SQLite docs, Wikipedia, RAGite docs)
         uses: actions/cache@v6
