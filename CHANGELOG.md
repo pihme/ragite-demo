@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.7](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.6...ragite-demo/v1.0.7) (2026-12-16)
+
+
+### Fixed
+
+* **deps:** bump datasette from 0.65.6 to 0.65.7 in the pip-minor-and-patch group ([#85](https://github.com/pihme/ragite-demo/issues/85)) ([461ff9d](https://github.com/pihme/ragite-demo/commit/461ff9dcc260a6c1fdfca866ee68d598a68e857b))
+* **deps:** bump the nix group across 3 directories with 1 update ([#79](https://github.com/pihme/ragite-demo/issues/79)) ([ab2af45](https://github.com/pihme/ragite-demo/commit/ab2af4549b35bcdec5436cc499b81b55dad00906))
+* **deps:** bump the nix group across 3 directories with 1 update ([#84](https://github.com/pihme/ragite-demo/issues/84)) ([91465fa](https://github.com/pihme/ragite-demo/commit/91465fa3fc5737d974357dec1f7f3e0f519aac0b))
+* **deps:** bump the nix group across 3 directories with 1 update ([#87](https://github.com/pihme/ragite-demo/issues/87)) ([839b283](https://github.com/pihme/ragite-demo/commit/839b28378b72d58cc317534fb6576c8ef19844b2))
+
 ## [1.0.6](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.5...ragite-demo/v1.0.6) (2026-11-25)
 
 
