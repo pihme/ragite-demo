@@ -27,7 +27,7 @@ The `demo.db` attached to each GitHub Release contains this data; `DATA_SOURCES.
 | Name | Version | License | Used for |
 | --- | --- | --- | --- |
 | [RAGite](https://github.com/pihme/ragite) `libragite.so` | 1.1.4 | MIT OR Apache-2.0 | SQLite extension that chunks, embeds and searches. Downloaded from the GitHub release and checked by SHA-256. It bundles SQLite, sqlite-vec, the potion-retrieval-32M model (MIT) and other components; their notices are in the release's [THIRD_PARTY_NOTICES.md](https://github.com/pihme/ragite/releases/download/ragite/v1.1.4/THIRD_PARTY_NOTICES.md). |
-| [Datasette](https://datasette.io/) | 0.65.6 | Apache-2.0 | Web interface and JSON API (`requirements.txt`). |
+| [Datasette](https://datasette.io/) | 0.65.7 | Apache-2.0 | Web interface and JSON API (`requirements.txt`). |
 | [Python](https://www.python.org/) | 3.10+ | PSF-2.0 | Build script (standard library only) and tests. |
 
 ## Development and CI only
@@ -36,7 +36,7 @@ The `demo.db` attached to each GitHub Release contains this data; `DATA_SOURCES.
 | --- | --- | --- |
 | pytest | 9.2.0 | MIT |
 | pytest-asyncio | 1.5.0 | Apache-2.0 |
-| PyYAML | 6.0.3 | MIT |
+| PyYAML | 6.0.4 | MIT |
 | coverage.py | 7.18.0 | Apache-2.0 |
 | sqlite3 shell (Ubuntu package, runs the examples) | distribution version | Public domain |
 | Playwright for Python (and the Chromium it installs) | 1.65.3 | Apache-2.0 (Chromium: BSD-3-Clause and others) |
