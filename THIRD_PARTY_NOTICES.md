@@ -39,5 +39,5 @@ The `demo.db` attached to each GitHub Release contains this data; `DATA_SOURCES.
 | PyYAML | 6.0.4 | MIT |
 | coverage.py | 7.18.0 | Apache-2.0 |
 | sqlite3 shell (Ubuntu package, runs the examples) | distribution version | Public domain |
-| Playwright for Python (and the Chromium it installs) | 1.65.3 | Apache-2.0 (Chromium: BSD-3-Clause and others) |
+| Playwright for Python (and the Chromium it installs) | 1.66.0 | Apache-2.0 (Chromium: BSD-3-Clause and others) |
 | GitHub Action `SonarSource/sonarqube-scan-action` (CI only, runs SonarScanner CLI 8.5.0.16571) | 8.5.1 | LGPL-3.0 |
