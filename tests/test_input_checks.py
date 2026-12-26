@@ -35,9 +35,50 @@ def test_other_urls_are_refused(url):
         build.check_url(url)
 
 
+@pytest.mark.parametrize("url", [
+    "https://github.com/pihme/ragite/releases/download/x/../../etc/passwd",
+    "https://raw.githubusercontent.com/pihme/ragite/%2e%2e/%2e%2e/README.md",
+    "https://sqlite.org/2026/..%2f..%2fsecret",
+    "https://sqlite.org/2026/./sqlite-doc.zip",
+    "https://en.wikipedia.org/w/api.php/..",
+    "https://github.com/pihme/ragite/releases/download/x/..%5c..%5csecret",
+])
+def test_path_traversal_is_refused(url):
+    with pytest.raises(SystemExit):
+        build.check_url(url)
+
+
 def test_fetch_refuses_before_any_request():
     with pytest.raises(SystemExit):
         build.fetch("http://example.com/")
+
+
+class _FakeRequest:
+    def __init__(self, full_url):
+        self.full_url = full_url
+        self.headers = {}
+        self.origin_req_host = None
+
+    def get_method(self):
+        return "GET"
+
+
+def test_redirect_to_allowed_host_is_followed():
+    handler = build._ValidatedRedirectHandler()
+    new = handler.redirect_request(
+        _FakeRequest("https://github.com/pihme/ragite/releases/download/x/libragite.so"),
+        None, 302, "Found", {}, "https://release-assets.githubusercontent.com/a/b",
+    )
+    assert new.full_url == "https://release-assets.githubusercontent.com/a/b"
+
+
+def test_redirect_to_other_host_is_refused():
+    handler = build._ValidatedRedirectHandler()
+    with pytest.raises(SystemExit):
+        handler.redirect_request(
+            _FakeRequest("https://github.com/pihme/ragite/x"),
+            None, 302, "Found", {}, "https://evil.example.com/x",
+        )
 
 
 def test_inside_keeps_paths_in_the_cache(tmp_path):
