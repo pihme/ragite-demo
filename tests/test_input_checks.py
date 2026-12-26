@@ -49,7 +49,7 @@ def test_inside_keeps_paths_in_the_cache(tmp_path):
 
 
 def test_model_name_check():
-    name = "potion-retrieval-32M@6fc8051fab2a1e0ee76689cf08c853792ac285e7"
+    name = "potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08"
     assert build.check_model(name) == name
     for bad in ("x') ; DROP TABLE docs; --", "a b", ""):
         with pytest.raises(SystemExit):

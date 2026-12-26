@@ -4,5 +4,5 @@ SELECT load_extension('./libragite');
 
 SELECT name, technical_id FROM ragite_default_model();
 
--- A version 1 build contains exactly one model.
+-- The release build contains exactly one model (a build may contain more, each behind its own Cargo feature).
 SELECT name, technical_id FROM ragite_list_models();
