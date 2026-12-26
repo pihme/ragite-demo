@@ -1,4 +1,4 @@
--- Embeddings for your own tables: float32 BLOBs, 4 bytes per dimension (512 for the default model).
+-- Embeddings for your own tables: float32 BLOBs, 4 bytes per dimension (256 for the default model).
 -- Run: sqlite3 < examples/06-embed.sql
 SELECT load_extension('./libragite');
 CREATE VIRTUAL TABLE notes USING ragite;
@@ -8,7 +8,7 @@ SELECT length(ragite_embed('notes', 'How do I copy a database?', 'query')) AS by
 
 -- With a model id directly; works without any ragite table.
 SELECT length(ragite_embed_model(
-  'potion-retrieval-32M@6fc8051fab2a1e0ee76689cf08c853792ac285e7',
+  'potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08',
   'Use VACUUM INTO to copy a database.', 'passage')) / 4 AS dimensions;
 
 -- The functions are deterministic, so a generated column can store an embedding.

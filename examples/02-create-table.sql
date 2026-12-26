@@ -6,7 +6,7 @@ SELECT load_extension('./libragite');
 CREATE VIRTUAL TABLE notes USING ragite;
 
 -- Pin the model explicitly: the technical id from ragite_default_model().
-CREATE VIRTUAL TABLE manuals USING ragite(model='potion-retrieval-32M@6fc8051fab2a1e0ee76689cf08c853792ac285e7');
+CREATE VIRTUAL TABLE manuals USING ragite(model='potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08');
 
 -- The model each table is bound to.
 SELECT 'notes' AS tbl, ragite_table_model('notes') AS model

@@ -1,9 +1,9 @@
 {
   "ragite": {
-    "version": "1.1.4",
-    "url": "https://github.com/pihme/ragite/releases/download/ragite/v1.1.4/libragite.so",
-    "sha256": "b4a135544f74562a4e758f2f922e556cd1f51e2725c5bf245568b4b4822d1102",
-    "model": "potion-retrieval-32M@6fc8051fab2a1e0ee76689cf08c853792ac285e7"
+    "version": "2.0.0-rc.1",
+    "url": "https://github.com/pihme/ragite/releases/download/ragite/v2.0.0-rc.1/libragite.so",
+    "sha256": "a5755641071803e48d0a49a808e383c02e9ba14e524eb926854232759c199912",
+    "model": "potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08"
   },
   "sqlite_docs": {
     "version": "3.54.1",
@@ -61,7 +61,7 @@
   },
   "ragite_docs": {
     "repo": "pihme/ragite",
-    "commit": "785cf24ebbeac34025c8e722f90ef80fb390b75a",
+    "commit": "9885eb219f33b54466b43cd076b4909e7138afdf",
     "license": "MIT OR Apache-2.0",
     "files": ["README.md", "SPEC.md", "GLOSSARY.md", "docs/guide.md", "docs/tinkering.md"]
   }

@@ -5,6 +5,6 @@ SELECT load_extension('./libragite');
 SELECT name, technical_id, ragite_table_model('docs') = technical_id AS same_model
 FROM ragite_default_model();
 
--- A query embedding with the table's model: 512 float32 values.
+-- A query embedding with the table's model: 256 float32 values.
 SELECT length(ragite_embed('docs', 'write-ahead logging', 'query')) / 4 AS dimensions,
        hex(substr(ragite_embed('docs', 'write-ahead logging', 'query'), 1, 8)) AS first_bytes;
