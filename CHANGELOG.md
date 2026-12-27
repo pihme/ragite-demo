@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.1.1...ragite-demo/v1.2.0) (2026-12-27)
+
+
+### Added
+
+* update to RAGite 2.0.0 ([#103](https://github.com/pihme/ragite-demo/issues/103)) ([35667f8](https://github.com/pihme/ragite-demo/commit/35667f8698121dc616325b1d8e3f58d81ffd7f88))
+
 ## [1.1.1](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.1.0...ragite-demo/v1.1.1) (2026-12-27)
 
 
