@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.2.0...ragite-demo/v1.2.1) (2026-12-27)
+
+
+### Fixed
+
+* index the RAGite Rust library guide and fix SonarCloud issues ([#105](https://github.com/pihme/ragite-demo/issues/105)) ([6907608](https://github.com/pihme/ragite-demo/commit/69076088e601abae624cc1d4e15a90315a769bc2))
+
 ## [1.2.0](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.1.1...ragite-demo/v1.2.0) (2026-12-27)
 
 
