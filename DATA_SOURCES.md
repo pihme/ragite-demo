@@ -46,8 +46,8 @@ Text from Wikipedia, the free encyclopedia, licensed under the [Creative Commons
 
 ## 3. RAGite documentation (MIT OR Apache-2.0)
 
-- Files: `README.md`, `SPEC.md`, `GLOSSARY.md`, the user guide `docs/guide.md` and the tinkering guide `docs/tinkering.md` from [pihme/ragite](https://github.com/pihme/ragite) at commit [`9885eb2`](https://github.com/pihme/ragite/tree/9885eb219f33b54466b43cd076b4909e7138afdf), the commit tagged `ragite/v2.0.0-rc.1`, the RAGite release the demo runs, so the files describe that release's behaviour.
-- License: `MIT OR Apache-2.0`, Copyright (c) 2026 ragite contributors ([LICENSE-MIT](https://github.com/pihme/ragite/blob/9885eb219f33b54466b43cd076b4909e7138afdf/LICENSE-MIT), [LICENSE-APACHE](https://github.com/pihme/ragite/blob/9885eb219f33b54466b43cd076b4909e7138afdf/LICENSE-APACHE)).
+- Files: `README.md`, `SPEC.md`, `GLOSSARY.md`, the user guide `docs/guide.md` and the tinkering guide `docs/tinkering.md` from [pihme/ragite](https://github.com/pihme/ragite) at commit [`0bfa840`](https://github.com/pihme/ragite/tree/0bfa840295954166ffe862181a23b9a742d716e6), the commit tagged `ragite/v2.0.0`, the RAGite release the demo runs, so the files describe that release's behaviour.
+- License: `MIT OR Apache-2.0`, Copyright (c) 2026 ragite contributors ([LICENSE-MIT](https://github.com/pihme/ragite/blob/0bfa840295954166ffe862181a23b9a742d716e6/LICENSE-MIT), [LICENSE-APACHE](https://github.com/pihme/ragite/blob/0bfa840295954166ffe862181a23b9a742d716e6/LICENSE-APACHE)).
 - Changes: none; indexed as Markdown.
 
 ## Not included

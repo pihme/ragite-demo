@@ -61,7 +61,7 @@
   },
   "ragite_docs": {
     "repo": "pihme/ragite",
-    "commit": "9885eb219f33b54466b43cd076b4909e7138afdf",
+    "commit": "0bfa840295954166ffe862181a23b9a742d716e6",
     "license": "MIT OR Apache-2.0",
     "files": ["README.md", "SPEC.md", "GLOSSARY.md", "docs/guide.md", "docs/tinkering.md"]
   }
