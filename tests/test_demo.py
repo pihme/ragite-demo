@@ -95,7 +95,7 @@ async def test_only_hybrid_queries_are_offered(ds):
         "model", "embed", "search"]
     assert {q["name"] for q in queries if q.get("write")} == {"insert_document", "create_table"}
     for q in queries:
-        for storage in ("docs_vec", "docs_fts", "docs_chunk_rows", "docs_documents", "docs_model"):
+        for storage in ("docs_vec", "docs_fts", "docs_chunk_rows", "docs_documents", "docs_meta"):
             assert storage not in q["sql"], (q["name"], storage)
 
 
@@ -208,7 +208,7 @@ async def test_model_and_embed(ds):
     (model,) = await rows(ds, "model")
     assert model["technical_id"] == model["table_model"] == SOURCES["ragite"]["model"]
     (emb,) = await rows(ds, "embed", text="write-ahead logging", role="query")
-    assert emb["dimensions"] == 512 and len(emb["first_16_bytes"]) == 32
+    assert emb["dimensions"] == 256 and len(emb["first_16_bytes"]) == 32
     assert await rows(ds, "embed", text="", role="query") == []
 
 

@@ -36,7 +36,7 @@ databases:
       sqlite_sequence: {hidden: true}
       docs_documents: {hidden: true}
       docs_chunk_rows: {hidden: true}
-      docs_model: {hidden: true}
+      docs_meta: {hidden: true}
       # Storage tables RAGite creates; hidden from the table list only, never queried.
       docs_vec: {hidden: true}
       docs_vec_chunks: {hidden: true}

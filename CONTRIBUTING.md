@@ -16,7 +16,7 @@ The tracker is public. Never paste tokens, keys, credentials or real service res
 
 ## Build and test locally
 
-Linux x86-64 and Python 3.10+ (see the README). The build downloads `libragite.so` (~135 MB) and the pinned sources in `data/sources.json`; the tests need that build but no accounts or tokens.
+Linux x86-64 and Python 3.10+ (see the README). The build downloads `libragite.so` (~535 MB) and the pinned sources in `data/sources.json`; the tests need that build but no accounts or tokens.
 
 ```bash
 pip install -r requirements-dev.txt
