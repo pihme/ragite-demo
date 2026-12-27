@@ -16,7 +16,7 @@ Search the SQLite docs and Wikipedia in your browser with [RAGite](https://githu
 
 ![The search page: a question about copying a live database, answered with passages from the SQLite Backup API docs](docs/search.png)
 
-RAGite is a SQLite extension for retrieval: it splits documents into chunks, embeds them on the CPU and finds the best passages with a hybrid search (vector similarity plus BM25 full text). This demo indexes about 2.0 MB of freely licensed text and serves it with Datasette, so you get a search page without writing a web app, and the full SQL interface next to it.
+RAGite's SQLite loadable extension is for retrieval: it splits documents into chunks, embeds them on the CPU and finds the best passages with a hybrid search (vector similarity plus BM25 full text). This demo indexes about 2.0 MB of freely licensed text and serves it with Datasette, so you get a search page without writing a web app, and the full SQL interface next to it.
 
 > **One of two ways to use RAGite.** RAGite 2.0 can be used in two ways: as a **SQLite loadable extension**, which works from any language that can load a SQLite extension, and as a **Rust library**, where you bring your own SQLite. This demo shows the SQLite loadable extension ([RAGite extension](https://pihme.github.io/ragite/extension/)). The Rust library is described on the [RAGite Rust library page](https://pihme.github.io/ragite/rust/) and demonstrated in [hausteich](https://github.com/pihme/hausteich).
 
@@ -94,9 +94,9 @@ SQLite normally runs the search first and then looks up `doc_info` by `doc_id`. 
 | --- | --- | --- | --- |
 | SQLite documentation 3.54.1 (subset, incl. the `sqlite3` CLI page) | 74 | 1.52 MB | Public domain |
 | Wikipedia: SQLite (en, de), SQL, Relational database, B-tree; Retrieval-augmented generation (en, de), Large language model, Information retrieval, Semantic search, Full-text search, Inverted index, Okapi BM25, Tf–idf, Word embedding, Sentence embedding, Cosine similarity, Vector database, Nearest neighbor search, Hierarchical navigable small world | 20 | 0.30 MB | CC BY-SA 4.0 |
-| RAGite README, SPEC, GLOSSARY, user guide, tinkering guide | 5 | 0.14 MB | MIT OR Apache-2.0 |
+| RAGite README, SPEC, GLOSSARY, user guide, tinkering guide, Rust library guide | 6 | 0.16 MB | MIT OR Apache-2.0 |
 
-That is 8,906 chunks and a 15 MB `demo.db` (1 KB of vector per chunk). RAGite makes every heading, list item and table cell its own chunk, so the build joins each table row into one paragraph (cells separated by ` | `) and each list of short items into one paragraph (items separated by `; `), and turns no-break spaces into plain spaces. Headings still become short chunks of their own and can rank high for one-word queries. Exact sources, pinned revisions, the cleaning steps and attribution: [DATA_SOURCES.md](DATA_SOURCES.md).
+That is 8,995 chunks and a 15 MB `demo.db` (1 KB of vector per chunk). RAGite makes every heading, list item and table cell its own chunk, so the build joins each table row into one paragraph (cells separated by ` | `) and each list of short items into one paragraph (items separated by `; `), and turns no-break spaces into plain spaces. Headings still become short chunks of their own and can rank high for one-word queries. Exact sources, pinned revisions, the cleaning steps and attribution: [DATA_SOURCES.md](DATA_SOURCES.md).
 
 `demo.db` is not committed: it is a 15 MB binary that the build script recreates from pinned inputs in a few seconds, and keeping the Wikipedia text out of the repository keeps the code under one license. CI uploads each build as an artifact (`demo-db`, with `DATA_SOURCES.md`), and every [release](https://github.com/pihme/ragite-demo/releases) attaches the `demo.db` it was tested with, next to `DATA_SOURCES.md` for attribution. To search it you still need `libragite.so` from the RAGite version in `data/sources.json`.
 

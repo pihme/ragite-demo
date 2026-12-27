@@ -86,7 +86,14 @@
       ctx.map((t) => '<p class="rs-card-text">' + highlight(String(t), q) + "</p>").join("") + "</div>";
   }
 
-  const norm = (s) => String(s || "").trim().toLowerCase().replace(/[\s:.]+$/, "");
+  // Lower-cased and without trailing whitespace, ":" or "."; trimmed from the end in one
+  // linear pass (no trailing regex, which could backtrack super-linearly).
+  function norm(s) {
+    const t = String(s || "").trim().toLowerCase();
+    let end = t.length;
+    while (end > 0 && "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff:.".includes(t[end - 1])) end--;
+    return t.slice(0, end);
+  }
 
   // Relevance for people: a bar relative to the best card of this search, plus whether both
   // rankings (meaning and keywords) found the passage. The raw RRF score stays in the tooltip.
@@ -225,7 +232,7 @@
     const params = new URLSearchParams(location.search);
     input.value = params.get("q") || "";
     setColl(params.get("collection") || "");
-    run(false);
+    void run(false);
   }
 
   // Exposed for the browser checks in tests/screenshot.py.
@@ -233,7 +240,7 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    run(true);
+    void run(true);
   });
   chips.addEventListener("change", () => input.value.trim() ? run(true) : null);
   more.addEventListener("click", () => {

@@ -61,8 +61,8 @@
   },
   "ragite_docs": {
     "repo": "pihme/ragite",
-    "commit": "0bfa840295954166ffe862181a23b9a742d716e6",
+    "commit": "4f9fa82942a9f2f96ce42c496efa3c174dd629e8",
     "license": "MIT OR Apache-2.0",
-    "files": ["README.md", "SPEC.md", "GLOSSARY.md", "docs/guide.md", "docs/tinkering.md"]
+    "files": ["README.md", "SPEC.md", "GLOSSARY.md", "docs/guide.md", "docs/tinkering.md", "docs/rust-library.md"]
   }
 }
