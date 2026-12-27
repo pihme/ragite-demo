@@ -2,6 +2,7 @@
 
 import importlib.machinery
 import importlib.util
+import urllib.parse
 from pathlib import Path
 
 import pytest
@@ -42,8 +43,56 @@ def test_other_urls_are_refused(url):
     "https://sqlite.org/2026/./sqlite-doc.zip",
     "https://en.wikipedia.org/w/api.php/..",
     "https://github.com/pihme/ragite/releases/download/x/..%5c..%5csecret",
+    "https://github.com/%252e%252e/secret",
+    "https://sqlite.org/2026/%252e%252e/%252e%252e/secret",
+    "https://en.wikipedia.org/%25252e%25252e/api.php",
+    "https://github.com/%2525252e%2525252e/secret",
 ])
 def test_path_traversal_is_refused(url):
+    with pytest.raises(SystemExit):
+        build.check_url(url)
+
+
+@pytest.mark.parametrize("url", [
+    "https://user@github.com/pihme/ragite",
+    "https://user:pass@sqlite.org/2026/sqlite-doc.zip",
+    "https://@en.wikipedia.org/w/api.php",
+])
+def test_userinfo_is_refused(url):
+    with pytest.raises(SystemExit):
+        build.check_url(url)
+
+
+@pytest.mark.parametrize("url", [
+    "https://github.com:8443/pihme/ragite",
+    "https://sqlite.org:80/2026/sqlite-doc.zip",
+    "https://en.wikipedia.org:9/w/api.php",
+])
+def test_non_default_port_is_refused(url):
+    with pytest.raises(SystemExit):
+        build.check_url(url)
+
+
+def test_default_port_is_dropped():
+    assert build.check_url("https://sqlite.org:443/2026/sqlite-doc.zip") == "https://sqlite.org/2026/sqlite-doc.zip"
+
+
+def test_wikipedia_api_query_passes():
+    query = urllib.parse.urlencode({
+        "action": "parse", "oldid": 1, "prop": "text|displaytitle|revid",
+        "format": "json", "formatversion": "2", "disableeditsection": "1", "disabletoc": "1",
+    })
+    url = f"https://de.wikipedia.org/w/api.php?{query}"
+    assert build.check_url(url) == url
+
+
+@pytest.mark.parametrize("url", [
+    "https:///etc/passwd",
+    "https://",
+    "https://github.com.evil.example/x",
+    "https://notgithub.com/x",
+])
+def test_empty_or_lookalike_host_is_refused(url):
     with pytest.raises(SystemExit):
         build.check_url(url)
 
