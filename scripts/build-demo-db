@@ -211,12 +211,29 @@ FETCH_HOSTS = ("github.com", "githubusercontent.com", "sqlite.org", "wikipedia.o
 
 
 def check_url(url: str) -> str:
-    """Downloads come from data/sources.json; only https to the known hosts."""
+    """Validate a download URL and return it rebuilt from the validated parts.
+
+    Downloads come from data/sources.json, so a modified file is the taint
+    source: it must not be able to make the build fetch an arbitrary host or an
+    unexpected path on an allowed host. Only https to the known hosts is
+    accepted, the path must not contain traversal ("..", ".", "\\", also
+    percent-encoded), and the URL actually fetched is reassembled from the
+    validated scheme, host, path and query, so the validated value is the one
+    that is used.
+    """
     u = urllib.parse.urlsplit(url)
     host = (u.hostname or "").lower()
     if u.scheme != "https" or not any(host == h or host.endswith("." + h) for h in FETCH_HOSTS):
         sys.exit(f"refusing to download {url}: not https on {', '.join(FETCH_HOSTS)}")
-    return url
+    if _path_traverses(u.path):
+        sys.exit(f"refusing to download {url}: path traversal")
+    return urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, u.query, ""))
+
+
+def _path_traverses(path: str) -> bool:
+    """True when a URL path escapes its directory ("..", ".", "\\", or %-encoded)."""
+    decoded = urllib.parse.unquote(path)
+    return "\\" in decoded or any(part in (".", "..") for part in decoded.split("/"))
 
 
 def inside(base: Path, *parts: str) -> Path:
@@ -234,12 +251,28 @@ def check_model(model: str) -> str:
     return model
 
 
+class _ValidatedRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Follow a redirect only when the new Location is itself an allowed URL.
+
+    urlopen follows redirects without re-running check_url; without this, a
+    server on an allowed host could redirect the build to an arbitrary one.
+    """
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = check_url(urllib.parse.urljoin(req.full_url, newurl))
+        return super().redirect_request(req, fp, code, msg, headers, target)
+
+
+# The opener replaces urllib's own redirect handler with the validated one.
+_OPENER = urllib.request.build_opener(_ValidatedRedirectHandler())
+
+
 def fetch(url: str, retries: int = 4) -> bytes:
-    check_url(url)
+    url = check_url(url)
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=120) as resp:
+            with _OPENER.open(req, timeout=120) as resp:
                 return resp.read()
         except Exception as exc:  # network hiccups: retry with backoff
             if attempt == retries - 1:
