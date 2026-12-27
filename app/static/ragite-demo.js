@@ -36,11 +36,28 @@
     if (h1 && document.title.length > 80) document.title = h1.textContent.trim() + " · RAGite demo";
   }
 
+  // Removes the first ", 14 hidden tables"-style part (optional comma, whitespace, a count of
+  // digits and commas, " hidden table" or " hidden tables"), like /,?\s*[\d,]+ hidden tables?/,
+  // but by scanning once from left to right, so there is no regex backtracking.
+  function stripHiddenTables(text) {
+    const isDigitOrComma = (c) => (c >= "0" && c <= "9") || c === ",";
+    for (let at = text.indexOf(" hidden table"); at !== -1; at = text.indexOf(" hidden table", at + 1)) {
+      let start = at;
+      while (start > 0 && isDigitOrComma(text[start - 1])) start--;
+      if (start === at) continue; // no count before " hidden table"
+      while (start > 0 && /\s/.test(text[start - 1])) start--;
+      if (start > 0 && text[start - 1] === ",") start--;
+      const end = at + " hidden table".length + (text[at + " hidden table".length] === "s" ? 1 : 0);
+      return text.slice(0, start) + text.slice(end);
+    }
+    return text;
+  }
+
   // Home: "4 tables, 14 hidden tables" is storage noise from RAGite's shadow tables.
   function homeCounts() {
     if (!document.body.classList.contains("index")) return;
     document.querySelectorAll("section.content > p").forEach((p) => {
-      if (/hidden tables?/.test(p.textContent)) p.textContent = p.textContent.replace(/,?\s*[\d,]+ hidden tables?/, "").trim();
+      if (/hidden tables?/.test(p.textContent)) p.textContent = stripHiddenTables(p.textContent).trim();
     });
   }
 
