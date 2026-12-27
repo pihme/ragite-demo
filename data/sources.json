@@ -1,8 +1,8 @@
 {
   "ragite": {
-    "version": "2.0.0-rc.1",
-    "url": "https://github.com/pihme/ragite/releases/download/ragite/v2.0.0-rc.1/libragite.so",
-    "sha256": "a5755641071803e48d0a49a808e383c02e9ba14e524eb926854232759c199912",
+    "version": "2.0.0",
+    "url": "https://github.com/pihme/ragite/releases/download/ragite/v2.0.0/libragite.so",
+    "sha256": "6b4b3a3e4cb9ed01e0f8a6e88ac8caef90f193fd850561cfcd388e6466966f51",
     "model": "potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08"
   },
   "sqlite_docs": {
