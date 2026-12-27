@@ -11,7 +11,7 @@ MIT because it is an example for an open library: people copy demo code. The ind
 
 ## How to work here
 
-- Reference environment: `nix/reference-env` is Python 3.12, pip and GNU make. `nix/sqlite` adds the sqlite3 CLI. `nix/browsers` adds Chromium (`CHROME_PATH`), includes the other two, and puts Nix libstdc++ on `LD_LIBRARY_PATH` so pip wheels such as greenlet load. Run `nix develop ./nix/browsers -c make test`. Each `flake.lock` is committed; Dependabot updates it as `fix(deps):`, which cuts a patch release: CI builds the released `demo.db` inside `nix/browsers`, so the Nix locks are release inputs.
+- Reference environment: `nix/reference-env` is Python 3.12, pip and GNU make. `nix/sqlite` adds the sqlite3 CLI. `nix/browsers` adds Chromium (`CHROME_PATH`), includes the other two, and puts Nix libstdc++ on `LD_LIBRARY_PATH` so pip wheels such as greenlet load. Run `nix develop ./nix/browsers -c make test`. Each `flake.lock` is committed; Dependabot updates it as `fix(deps):`, which cuts a patch release: CI builds the released `demo.db` inside `nix/browsers`, so the Nix locks are release inputs. `-c` takes a single executable, so use `bash -c '...'` for shell syntax.
 Stack: Python 3.10+ (build script uses the standard library only), Datasette 0.65.5, RAGite release `libragite.so` (Linux x86-64).
 
 - `data/sources.json`: every input, pinned (RAGite release and model by SHA-256 and id, SQLite doc archive by SHA-256, Wikipedia by revision id, RAGite docs by commit).
@@ -36,6 +36,12 @@ Invariants: no data, `demo.db` or `libragite.so` in git; only freely licensed da
 - **Branch cleanup:** a remote branch may be deleted only when its pull request is merged or closed and no open pull request uses it. The default branch, `gh-pages` and other deploy branches, protected or ruleset branches, and active release branches are never deleted. A branch with no pull request, or with commits that are not on `main`, is not deleted. Log every deleted branch with its last commit SHA so it can be restored.
 - **No comments, reviews, label changes, closes or merges on other people's issues and PRs** unless the maintainer asked for it in the session. Exception: Dependabot PRs (see below). Opening issues for your own findings and closing them with your own commits (`Closes #n`) is fine.
 - **Never write the skip-CI token** (the word `skip` and `ci` in square brackets, or any of its variants) in a commit message, not even quoted or explained: GitHub then skips CI for that push and no release is cut. No tool in this repo needs it: release-please commits through its release pull request.
+
+### Verify before claiming
+
+- Run the command and cite its actual output; do not infer a result from reading code. For a bug fix, check that the test fails without the fix. State explicitly what could not be verified instead of implying it passed.
+- After any push, run `git rev-list --count origin/<branch>..HEAD` and report the branch as pushed only when it prints `0`.
+- Before `git reset --hard` or `git rebase`, record `git rev-parse HEAD`, so committed work is not lost.
 
 ### Versions and releases
 
