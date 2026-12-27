@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.7...ragite-demo/v1.1.0) (2026-12-27)
+
+
+### Added
+
+* update to RAGite 2.0.0-rc.1 ([#91](https://github.com/pihme/ragite-demo/issues/91)) ([03a0a10](https://github.com/pihme/ragite-demo/commit/03a0a10d9881e380fa532a4376f58f99edb05a59))
+
+
+### Fixed
+
+* validate download URLs and redirects in build-demo-db ([#92](https://github.com/pihme/ragite-demo/issues/92)) ([b1ae8fd](https://github.com/pihme/ragite-demo/commit/b1ae8fd18f42c4ebf9ee86a8217b3dc7ef606e20))
+
 ## [1.0.7](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.6...ragite-demo/v1.0.7) (2026-12-23)
 
 
