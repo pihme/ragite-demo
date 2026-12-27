@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.1.0...ragite-demo/v1.1.1) (2026-12-27)
+
+
+### Fixed
+
+* reject userinfo, extra ports, and double-encoded paths in build-demo-db ([#100](https://github.com/pihme/ragite-demo/issues/100)) ([a5b60db](https://github.com/pihme/ragite-demo/commit/a5b60db8c354a87d78691f66fba455e7dac23a97)), refs [#96](https://github.com/pihme/ragite-demo/issues/96)
+
 ## [1.1.0](https://github.com/pihme/ragite-demo/compare/ragite-demo/v1.0.7...ragite-demo/v1.1.0) (2026-12-27)
 
 
