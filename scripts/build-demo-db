@@ -210,29 +210,64 @@ def sha256_file(path: Path) -> str:
 FETCH_HOSTS = ("github.com", "githubusercontent.com", "sqlite.org", "wikipedia.org")
 
 
+# Hosts are the literals in FETCH_HOSTS, optionally under one or more labels.
+# The fetched URL is the match of this pattern, not the original string: scheme,
+# host, port and userinfo cannot be smuggled through characters the pattern
+# rejects, and the path and query stay inside this character set.
+_HOST_PATTERN = "|".join(re.escape(host) for host in FETCH_HOSTS)
+_SAFE_URL = re.compile(
+    rf"https://(?:[a-z0-9-]+\.)*(?:{_HOST_PATTERN})"
+    r"(?:/[A-Za-z0-9._~%!$&'()*+,;=:@/-]*)?"
+    r"(?:\?[A-Za-z0-9._~%!$&'()*+,;=:@/?-]*)?"
+)
+
+
 def check_url(url: str) -> str:
-    """Validate a download URL and return it rebuilt from the validated parts.
+    """Validate a download URL and return the URL that will actually be fetched.
 
     Downloads come from data/sources.json, so a modified file is the taint
     source: it must not be able to make the build fetch an arbitrary host or an
     unexpected path on an allowed host. Only https to the known hosts is
-    accepted, the path must not contain traversal ("..", ".", "\\", also
-    percent-encoded), and the URL actually fetched is reassembled from the
-    validated scheme, host, path and query, so the validated value is the one
-    that is used.
+    accepted, with no userinfo and no port other than 443. The path must not
+    contain traversal ("..", ".", "\\"), including percent-encoding repeated
+    until it stops changing. The returned value is reassembled from the
+    validated scheme, host, path and query, then taken from a match against
+    the allowed shape, so that value is the one that is fetched.
     """
-    u = urllib.parse.urlsplit(url)
-    host = (u.hostname or "").lower()
-    if u.scheme != "https" or not any(host == h or host.endswith("." + h) for h in FETCH_HOSTS):
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        port = parsed.port
+    except ValueError:
         sys.exit(f"refusing to download {url}: not https on {', '.join(FETCH_HOSTS)}")
-    if _path_traverses(u.path):
+    host = (parsed.hostname or "").lower().rstrip(".")
+    allowed = bool(host) and any(host == name or host.endswith("." + name) for name in FETCH_HOSTS)
+    if parsed.scheme != "https" or not allowed:
+        sys.exit(f"refusing to download {url}: not https on {', '.join(FETCH_HOSTS)}")
+    if parsed.username is not None or parsed.password is not None:
+        sys.exit(f"refusing to download {url}: userinfo")
+    if port not in (None, 443):
+        sys.exit(f"refusing to download {url}: port")
+    if _path_traverses(parsed.path):
         sys.exit(f"refusing to download {url}: path traversal")
-    return urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, u.query, ""))
+    rebuilt = urllib.parse.urlunsplit(("https", host, parsed.path, parsed.query, ""))
+    match = _SAFE_URL.fullmatch(rebuilt)
+    if match is None:
+        sys.exit(f"refusing to download {url}: not https on {', '.join(FETCH_HOSTS)}")
+    return match.group(0)
 
 
 def _path_traverses(path: str) -> bool:
-    """True when a URL path escapes its directory ("..", ".", "\\", or %-encoded)."""
-    decoded = urllib.parse.unquote(path)
+    """True when a URL path escapes its directory.
+
+    Decoding is repeated so a double-encoded segment such as ``%252e%252e``
+    is seen as ``..``, not left as ``%2e%2e`` after a single decode.
+    """
+    decoded = path
+    while True:
+        nxt = urllib.parse.unquote(decoded)
+        if nxt == decoded:
+            break
+        decoded = nxt
     return "\\" in decoded or any(part in (".", "..") for part in decoded.split("/"))
 
 
