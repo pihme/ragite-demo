@@ -18,9 +18,11 @@ Search the SQLite docs and Wikipedia in your browser with [RAGite](https://githu
 
 RAGite is a SQLite extension for retrieval: it splits documents into chunks, embeds them on the CPU and finds the best passages with a hybrid search (vector similarity plus BM25 full text). This demo indexes about 2.0 MB of freely licensed text and serves it with Datasette, so you get a search page without writing a web app, and the full SQL interface next to it.
 
+> **One of two ways to use RAGite.** RAGite 2.0 can be used in two ways: as a **SQLite loadable extension**, which works from any language that can load a SQLite extension, and as a **Rust library**, where you bring your own SQLite. This demo shows the SQLite loadable extension ([RAGite extension](https://pihme.github.io/ragite/extension/)). The Rust library is described on the [RAGite Rust library page](https://pihme.github.io/ragite/rust/) and demonstrated in [hausteich](https://github.com/pihme/hausteich).
+
 ## Requirements
 
-- **Linux x86-64.** RAGite publishes release binaries for Linux only so far (release 2.0.0-rc.1 ships only `libragite.so` for Linux x86-64). On macOS or Windows, use a Linux container or build RAGite yourself.
+- **Linux x86-64.** RAGite publishes release binaries for Linux only so far (release 2.0.0 ships only `libragite.so` for Linux x86-64). On macOS or Windows, use a Linux container or build RAGite yourself.
 - Python 3.10+ whose `sqlite3` module can load extensions (true for most Linux builds; check with `python3 -c "import sqlite3; sqlite3.connect(':memory:').enable_load_extension(True)"`).
 - About 550 MB of disk: `libragite.so` is ~535 MB because the embedding model is built in; `demo.db` is ~15 MB.
 
@@ -32,7 +34,7 @@ cd ragite-demo
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 
-# Downloads libragite.so (RAGite v2.0.0-rc.1) and the pinned sources, checks them, builds app/demo.db.
+# Downloads libragite.so (RAGite v2.0.0) and the pinned sources, checks them, builds app/demo.db.
 scripts/build-demo-db
 
 # The demo with the search page: http://127.0.0.1:8001/search
